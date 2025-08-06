@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Mobile-first CSS custom properties */
+:root {
+  --mobile-header-height: 56px;
+  --mobile-bottom-nav-height: 64px;
+  --mobile-safe-area-top: env(safe-area-inset-top);
+  --mobile-safe-area-bottom: env(safe-area-inset-bottom);
+  --mobile-touch-target: 44px;
+  
+  /* High contrast colors for outdoor mobile usage */
+  --primary-50: #ecfdf5;
+  --primary-500: #059669;
+  --primary-600: #047857;
+  --primary-900: #064e3b;
+  
+  --secondary-50: #eff6ff;
+  --secondary-500: #0369a1;
+  --secondary-600: #075985;
+  --secondary-900: #0c4a6e;
+  
+  --success: #16a34a;
+  --warning: #d97706;
+  --error: #dc2626;
+  --info: #0891b2;
+}
+
+/* Mobile-optimized base styles */
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+  
+  /* Mobile-first touch targets */
+  button, [role="button"], input[type="submit"], input[type="button"] {
+    min-height: var(--mobile-touch-target);
+    min-width: var(--mobile-touch-target);
+  }
+  
+  /* Prevent zoom on input focus (iOS) */
+  input, select, textarea {
+    font-size: 16px;
+  }
+  
+  /* Mobile-optimized scrolling */
+  .mobile-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Mobile-specific utility classes */
+@layer utilities {
+  .mobile-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: var(--mobile-safe-area-top);
+    padding-bottom: var(--mobile-safe-area-bottom);
+  }
+  
+  .mobile-header {
+    height: var(--mobile-header-height);
+    padding-top: var(--mobile-safe-area-top);
+  }
+  
+  .mobile-content {
+    padding-bottom: calc(var(--mobile-bottom-nav-height) + var(--mobile-safe-area-bottom));
+  }
+  
+  .touch-target {
+    min-height: var(--mobile-touch-target);
+    min-width: var(--mobile-touch-target);
+  }
+  
+  /* Pull-to-refresh indicator */
+  .pull-to-refresh {
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .pull-to-refresh.active {
+    transform: translateY(0);
+  }
+  
+  /* Mobile-optimized animations */
+  .mobile-transition {
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    .text-primary {
+      color: #000000;
+    }
+    .bg-primary {
+      background-color: #000000;
+    }
+  }
+  
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* PWA-specific styles */
+.pwa-install-prompt {
+  position: fixed;
+  bottom: calc(var(--mobile-bottom-nav-height) + 1rem);
+  left: 1rem;
+  right: 1rem;
+  z-index: 1000;
+  background: var(--primary-600);
+  color: white;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Offline indicator */
+.offline-indicator {
+  position: fixed;
+  top: var(--mobile-safe-area-top);
+  left: 0;
+  right: 0;
+  background: var(--warning);
+  color: white;
+  text-align: center;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  z-index: 1001;
+}
+
+/* Loading skeleton animations */
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200px 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
