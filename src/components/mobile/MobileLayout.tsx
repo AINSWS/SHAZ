@@ -42,9 +42,7 @@ const MobileLayout: React.FC<MobileLayoutProps> = ({ children }) => {
       
       {/* Main Content */}
       <main className="flex-1 mobile-content overflow-y-auto mobile-scroll">
-        <div className="mobile-container">
-          {children}
-        </div>
+        {children}
       </main>
       
       {/* Bottom Navigation */}

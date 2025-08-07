@@ -68,10 +68,10 @@
 /* Mobile-specific utility classes */
 @layer utilities {
   .mobile-container {
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-top: var(--mobile-safe-area-top);
-    padding-bottom: var(--mobile-safe-area-bottom);
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
   }
   
   .mobile-header {

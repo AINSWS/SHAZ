@@ -59,7 +59,7 @@ const ComplianceManager: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="p-4 pb-20 sm:p-6 lg:p-8 space-y-6">
       <div>
         <h3 className="text-xl font-bold text-gray-900 mb-2">Compliance Manager</h3>
         <p className="text-gray-600">Manage manifests, certificates, and regulatory compliance</p>

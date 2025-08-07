@@ -34,7 +34,7 @@ const Dashboard: React.FC = () => {
 
   return (
     <PullToRefresh onRefresh={handleRefresh}>
-      <div className="space-y-6 pb-6">
+      <div className="p-4 pb-20 sm:p-6 lg:p-8 space-y-6">
         {/* Welcome Section */}
         <div className="bg-gradient-to-r from-primary-600 to-primary-700 rounded-2xl p-6 text-white">
           <div className="flex items-center justify-between">
